@@ -1,0 +1,20 @@
+{
+  "default": {
+    "require": ["src/steps/**/*.ts", "src/utils/**/*.ts"],
+    "requireModule": ["tsx/cjs"],
+    "paths": ["src/features/**/*.feature"],
+    "format": [
+      "progress",
+      "html:reports/cucumber-report.html",
+      "json:reports/cucumber-results.json",
+      "@cucumber/pretty-formatter:stdout",   
+      "allure-cucumberjs/reporter"   
+    ],
+    "formatOptions": { "snippetInterface": "async-await", "resultsDir": "reports/allure-results" },
+    "parallel": 3,
+    "worldParameters": {
+      "headless": false
+    }
+  }
+}
+

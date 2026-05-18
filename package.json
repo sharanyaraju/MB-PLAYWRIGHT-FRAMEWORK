@@ -1,0 +1,32 @@
+{
+  "name": "mb-plywright-framework",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx cucumber-js -c cucumber.json",
+    "test:chrome": "cross-env BROWSER=chromium ALLURE_RESULTS=reports/allure-results/chromium cucumber-js -c cucumber.json",
+    "test:firefox": "cross-env BROWSER=firefox ALLURE_RESULTS=reports/allure-results/firefox cucumber-js -c cucumber.json",
+    "test:webkit": "cross-env BROWSER=webkit ALLURE_RESULTS=reports/allure-results/webkit cucumber-js -c cucumber.json",
+    "test:cross-browser": "npm-run-all --parallel test:chrome test:firefox test:webkit",
+    "allure:generate": "allure generate reports/allure-results --clean -o reports/allure-report",
+    "allure:open": "allure open reports/allure-report",
+    "allure:report": "npm run allure:generate && npm run allure:open"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@cucumber/cucumber": "^12.9.0",
+    "@cucumber/pretty-formatter": "^3.3.1",
+    "@playwright/test": "^1.60.0",
+    "@types/node": "^25.8.0",
+    "allure-commandline": "^2.41.0",
+    "allure-cucumberjs": "^3.8.0",
+    "cross-env": "^10.1.0",
+    "npm-run-all": "^4.1.5",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.22.0",
+    "typescript": "^6.0.3"
+  }
+}

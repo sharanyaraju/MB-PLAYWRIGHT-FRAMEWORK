@@ -1,0 +1,7 @@
+navItem,url,type
+Explore,/explore,sameTab
+Features,/features,sameTab
+OTC Desk,/otc-desk,sameTab
+Company,/company,sameTab
+Support,/support,sameTab
+$MBG,token.multibankgroup.com,newTab

@@ -1,0 +1,164 @@
+Feature: Spot Market Trading Functionality # src\features\ContentsandLink.feature:1
+
+  @smoke
+  Scenario: Marketing banners render in the expected page region # src\features\ContentsandLink.feature:5
+  Scenario: Top navigation links should not be broken # src\features\ContentsandLink.feature:10
+  Scenario: Navigation layout works at mobile breakpoint # src\features\ContentsandLink.feature:14
+    Given I open the mb homepage
+    Given I open the mb homepage
+    Given I open the mb homepage
+    Then all top navigation links should return a successful response
+    Then the marketing banner should be visible in the hero section
+    When I set viewport to mobile size
+    And the mobile menu icon should be visible
+    And the banner should contain a call-to-action button
+    When I open the mobile menu
+    Then the mobile navigation links should be visible
+    And I click the Download the app button and verify it opens a new tab with app store URL
+
+Feature: Navigation and Layout # src\features\NavigationandLayout.feature:1
+
+  Scenario: Navigation renders with all expected items # src\features\NavigationandLayout.feature:6
+    Given I open the mb homepage
+    Then all top navigation items below should be visible
+      │ Explore │ Features │ OTC Desk │ Company │ Support │ $MBG │
+    And no top navigation link should return a 404 or 500 status code
+
+  Scenario Outline: Scenario Outline nameutline: Navigation items redirect correctly # src\features\NavigationandLayout.feature:10
+    Given I open the mb homepage
+    When I click "Explore"
+    Then I should be redirected correctly to "/explore" with "sameTab"
+
+  Scenario Outline: Scenario Outline nameutline: Navigation items redirect correctly # src\features\NavigationandLayout.feature:10
+    Given I open the mb homepage
+    When I click "Features"
+    Then I should be redirected correctly to "/features" with "sameTab"
+
+  Scenario Outline: Scenario Outline nameutline: Navigation items redirect correctly # src\features\NavigationandLayout.feature:10
+    Given I open the mb homepage
+    When I click "OTC Desk"
+    Then I should be redirected correctly to "/otc-desk" with "sameTab"
+
+  Scenario Outline: Scenario Outline nameutline: Navigation items redirect correctly # src\features\NavigationandLayout.feature:10
+    Given I open the mb homepage
+    When I click "Company"
+    Then I should be redirected correctly to "/company" with "sameTab"
+
+  Scenario Outline: Scenario Outline nameutline: Navigation items redirect correctly # src\features\NavigationandLayout.feature:10
+    Given I open the mb homepage
+
+  Scenario Outline: Scenario Outline nameutline: Navigation items redirect correctly # src\features\NavigationandLayout.feature:10
+    Given I open the mb homepage
+    When I click "$MBG"
+    When I click "Support"
+    Then I should be redirected correctly to "/support" with "sameTab"
+
+  Scenario: Navigation works on desktop viewport # src\features\NavigationandLayout.feature:23
+    Given I open the mb homepage
+    × failed
+      Error: function timed out, ensure the promise resolves within 30000 milliseconds
+          at Timeout.<anonymous> (D:\mb-playwright-framework\node_modules\@cucumber\cucumber\lib\time.js:64:20)
+          at listOnTimeout (node:internal/timers:588:17)
+          at process.processTimers (node:internal/timers:523:7)
+
+Feature: Spot Market Trading Functionality # src\features\SpotMarket.feature:1
+
+  Scenario: Spot market section rendering visibility # src\features\SpotMarket.feature:6
+    Given I open the mb homepage
+    And I am in Explore Page
+    When I set viewport to desktop size
+    Then all top navigation items below should be visible
+      │ Explore │ Features │ OTC Desk │ Company │ Support │ $MBG │
+    Then I should see the section heading "Spot market"
+
+  Scenario: Trading pair table loads with multiple rows # src\features\SpotMarket.feature:14
+    Given I open the mb homepage
+    Then I should be redirected correctly to "token.multibankgroup.com" with "newTab"
+    And I am in Explore Page
+    Then the trading pair table should display at least 5 rows
+    × failed
+      Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBeGreaterThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+      Expected: >= [32m5[39m
+      Received:    [31m0[39m
+          at captureRawStack (D:\mb-playwright-framework\node_modules\playwright-core\lib\coreBundle.js:3130:17)
+          at callMatcherAsStep (D:\mb-playwright-framework\node_modules\playwright\lib\matchers\expect.js:12873:57)
+          at Object.toBeGreaterThanOrEqual (D:\mb-playwright-framework\node_modules\playwright\lib\matchers\expect.js:12863:23)
+          at ExplorePage.verifyMinRows (D:\mb-playwright-framework\src\pages\ExplorePage.ts:59:23)
+          at async CustomWorld.<anonymous> (D:\mb-playwright-framework\src\steps\SpotMarket.step.ts:38:9)
+    And each row should be non-empty
+    - skipped
+
+  Scenario: Each trading pair row contains all required data fields # src\features\SpotMarket.feature:18
+    Given I open the mb homepage
+    And I should see the subheading containing "cryptocurrency spot market"
+    And I should see the panel titled "Today's top crypto prices"
+    And I should see the "Market sentiment" widget
+    And the sentiment widget should display a numeric score
+    And the sentiment widget should display a sentiment label
+
+  Scenario: All three category tabs are visible # src\features\SpotMarket.feature:25
+    Given I open the mb homepage
+    And I am in Explore Page
+    And I am in Explore Page
+    Then every visible trading pair row should contain:
+      │ displayName │
+      │ price       │
+      │ change      │
+      │ week-chart  │
+    Then I should see the following category tabs:
+      │ Hot     │
+      │ Gainers │
+      │ Losers  │
+
+  Scenario: Selecting Gainers tab filters the trading pairs # src\features\SpotMarket.feature:32
+    Given I open the mb homepage
+    And I am in Explore Page
+    When I click the "Gainers" tab
+
+  Scenario: Selecting Losers tab filters the trading pairs # src\features\SpotMarket.feature:38
+    Given I open the mb homepage
+    And I am in Explore Page
+    When I click the "Losers" tab
+    Then the "Gainers" tab should become active
+    And the trading pair table should display at least 1 rows
+    Then the "Losers" tab should become active
+    And the trading pair table should display at least 1 rows
+
+
+
+Failures:
+
+1) Scenario: Marketing banners render in the expected page region # src\features\ContentsandLink.feature:5
+   √ Before # src\utils\hooks.ts:26
+   √ Given I open the mb homepage # src\steps\NavigationandLayout.steps.ts:7
+   √ Then the marketing banner should be visible in the hero section # src\steps\ContentsandLink.steps.ts:7
+   √ And the banner should contain a call-to-action button # src\steps\ContentsandLink.steps.ts:12
+   √ And I click the Download the app button and verify it opens a new tab with app store URL # src\steps\ContentsandLink.steps.ts:16
+   × After # src\utils\hooks.ts:35
+       Error: function timed out, ensure the promise resolves within 30000 milliseconds
+           at Timeout.<anonymous> (D:\mb-playwright-framework\node_modules\@cucumber\cucumber\lib\time.js:64:20)
+           at listOnTimeout (node:internal/timers:588:17)
+           at process.processTimers (node:internal/timers:523:7)
+
+2) Scenario: Trading pair table loads with multiple rows # src\features\SpotMarket.feature:14
+   √ Before # src\utils\hooks.ts:26
+   √ Given I open the mb homepage # src\steps\NavigationandLayout.steps.ts:7
+   √ And I am in Explore Page # src\steps\SpotMarket.step.ts:9
+   × Then the trading pair table should display at least 5 rows # src\steps\SpotMarket.step.ts:37
+       Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBeGreaterThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+       Expected: >= [32m5[39m
+       Received:    [31m0[39m
+           at captureRawStack (D:\mb-playwright-framework\node_modules\playwright-core\lib\coreBundle.js:3130:17)
+           at callMatcherAsStep (D:\mb-playwright-framework\node_modules\playwright\lib\matchers\expect.js:12873:57)
+           at Object.toBeGreaterThanOrEqual (D:\mb-playwright-framework\node_modules\playwright\lib\matchers\expect.js:12863:23)
+           at ExplorePage.verifyMinRows (D:\mb-playwright-framework\src\pages\ExplorePage.ts:59:23)
+           at async CustomWorld.<anonymous> (D:\mb-playwright-framework\src\steps\SpotMarket.step.ts:38:9)
+   - And each row should be non-empty # src\steps\SpotMarket.step.ts:40
+   √ After # src\utils\hooks.ts:35
+       Attachment (image/png)
+
+17 scenarios (2 failed, 15 passed)
+63 steps (1 failed, 1 skipped, 61 passed)
+1m30.595s (executing steps: 4m11.883s)
